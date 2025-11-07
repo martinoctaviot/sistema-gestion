@@ -1,0 +1,117 @@
+:root{
+    --tx-red: #e10600;
+    --tx-red-600:#c70500;
+    --tx-bg:#ffffff;
+    --tx-gray:#69707a;
+    --tx-text:#111317;
+    --tx-border:#e7e9ee;
+    --radius:16px;
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--tx-text);
+    background:
+      radial-gradient(900px 500px at 85% 10%, rgba(225,6,0,.06), transparent 60%),
+      radial-gradient(900px 500px at 10% 95%, rgba(225,6,0,.05), transparent 60%),
+      #f7f8fa;
+  }
+  
+  /* ===== Layout ===== */
+  .wrap{
+    min-height:100%;
+    display:grid;
+    place-items:center;
+    padding:24px;
+  }
+  
+  .card{
+    width:100%;
+    max-width:420px;
+    background:var(--tx-bg);
+    border:1px solid var(--tx-border);
+    border-radius:var(--radius);
+    box-shadow:0 12px 40px rgba(0,0,0,.06);
+    padding:28px 24px 22px;
+  }
+  
+  .head{ text-align:center; margin-bottom:10px; }
+  .logo{ width:88px; height:auto; display:block; margin:0 auto 10px; }
+  .brand{ margin:0; color:var(--tx-red); font-weight:800; letter-spacing:.3px; font-size:1.6rem; }
+  .sub{ margin:6px 0 0; color:var(--tx-gray); font-size:.95rem; }
+  
+  /* ===== Alert ===== */
+  .alert{
+    background:#ffe9e9;
+    border:1px solid #ffd1d1;
+    color:#8a0b0b;
+    padding:10px 12px;
+    border-radius:12px;
+    font-weight:600;
+    margin:14px 0 6px;
+  }
+  
+  /* ===== Form ===== */
+  .form{ margin-top:10px; }
+  .field{ margin:12px 0; }
+  label{ display:block; font-size:.92rem; font-weight:600; margin-bottom:6px; color:#222; }
+  
+  input[type="email"],
+  input[type="password"]{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--tx-border);
+    border-radius:12px;
+    background:#fbfbfb;
+    font-size:15px;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  input:focus{
+    border-color:var(--tx-red);
+    box-shadow:0 0 0 3px rgba(225,6,0,.12);
+    background:#fff;
+  }
+  
+  /* Password + eye (sin movimiento) */
+  .pwd{ position:relative; }
+  .pwd input{ padding-right:44px; } /* espacio fijo para el botón */
+  .eye{
+    position:absolute; top:0; right:0; height:100%; width:44px;
+    display:grid; place-items:center;
+    background:transparent; border:0; padding:0; margin:0;
+    cursor:pointer; border-radius:10px;
+  }
+  .eye:focus-visible{ outline:2px solid rgba(225,6,0,.35); }
+  .i{ width:20px; height:20px; fill:#9aa3aa; }
+  .i-eye-off{ display:none; }
+  .eye.on .i-eye{ display:none; }
+  .eye.on .i-eye-off{ display:block; }
+  
+  /* Button */
+  .btn{
+    width:100%;
+    margin-top:6px;
+    appearance:none; border:0; cursor:pointer;
+    background:linear-gradient(180deg, var(--tx-red), var(--tx-red-600));
+    color:#fff; font-weight:800; letter-spacing:.2px;
+    border-radius:12px; padding:12px 0; font-size:1rem;
+    box-shadow:0 8px 18px rgba(225,6,0,.22);
+    transition:transform .02s, filter .15s, box-shadow .15s;
+  }
+  .btn:hover{ filter:brightness(.98) }
+  .btn:active{ transform:translateY(1px) }
+  .btn:focus-visible{ outline:2px solid rgba(225,6,0,.35) }
+  
+  /* Footer */
+  .foot{ margin-top:18px; text-align:center; color:#9aa0a6; font-size:.85rem; }
+  
+  /* Mobile tweaks */
+  @media (max-width:420px){
+    .card{ padding:24px 16px 18px; border-radius:14px; }
+    .brand{ font-size:1.4rem; }
+  }
+  
