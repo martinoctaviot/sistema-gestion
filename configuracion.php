@@ -210,7 +210,7 @@ if ($section === 'empresas') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Configuración</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css" />
-    <link rel="icon" href="assets/img/logo.ico" type="image/x-icon">
+    <link rel="icon" href="assets/logo/logo.png?v=<?= time() ?>" type="image/png">
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>

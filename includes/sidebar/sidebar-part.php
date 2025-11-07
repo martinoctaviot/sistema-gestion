@@ -12,6 +12,9 @@ $isInv  = ($currentPage === 'inventario.php');
 $isViajes = ($currentPage === 'viajes.php');
 $isCfg = ($currentPage === 'configuracion.php');
 
+// Versión del logo para evitar cache
+$logoPath = __DIR__ . '/../assets/logo/logo.png';
+$logoVersion = file_exists($logoPath) ? filemtime($logoPath) : time();
 
 // Generar iniciales a partir del nombre (primer y último término)
 $initials = 'U';
@@ -312,7 +315,7 @@ if ($trimmed !== '') {
     <div class="deep-ui-sidebar py-4 px-4 flex items-center justify-between md:hidden">
       <div class="flex items-center space-x-3">
         <div class="h-8 w-auto flex items-center justify-center">
-          <img src="./assets/logo/logo.png" alt="TELNEXT" class="h-full w-auto object-contain" />
+          <img src="./assets/logo/logo.png?v=<?= $logoVersion ?>" alt="TELNEXT" class="h-full w-auto object-contain" />
         </div>
         <h1 class="text-lg font-semibold">TELNEXT</h1>
       </div>
@@ -331,7 +334,7 @@ if ($trimmed !== '') {
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-3">
             <div class="h-10 w-auto flex items-center justify-center">
-          <img src="./assets/logo/logo.png" alt="TELNEXT" class="h-full w-auto object-contain" />
+          <img src="./assets/logo/logo.png?v=<?= $logoVersion ?>" alt="TELNEXT" class="h-full w-auto object-contain" />
             </div>
             <h1 class="text-xl font-semibold">TELNEXT</h1>
           </div>
@@ -343,7 +346,7 @@ if ($trimmed !== '') {
       <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between md:hidden">
         <div class="flex items-center space-x-3">
           <div class="h-8 w-auto flex items-center justify-center">
-          <img src="./assets/logo/logo.png" alt="TELNEXT" class="h-full w-auto object-contain" />
+          <img src="./assets/logo/logo.png?v=<?= $logoVersion ?>" alt="TELNEXT" class="h-full w-auto object-contain" />
           </div>
           <h1 class="text-lg font-semibold">TELNEXT</h1>
         </div>
@@ -502,6 +505,13 @@ if ($trimmed !== '') {
               </div>
               Documentos
               <span class="ml-auto badge badge-gray">Desarrollo</span>
+            </a>
+
+            <a href="cambio_logo.php" class="flex items-center px-3 py-2.5 text-sm font-medium rounded-xl hover:bg-[var(--accent)] group transition-colors menu-item-hover border border-transparent">
+              <div class="p-1.5 rounded-lg deep-ui-icon-bg mr-3 group-hover:bg-[var(--primary-bg)] group-hover:text-[var(--primary)] transition-colors">
+                <i data-feather="image" class="h-5 w-5"></i>
+              </div>
+              Cambiar logo
             </a>
           </div>
         </div>

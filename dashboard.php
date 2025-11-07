@@ -150,7 +150,7 @@ try {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="assets/img/logo.ico" type="image/x-icon">
+    <link rel="icon" href="assets/logo/logo.png?v=<?= time() ?>" type="image/png">
     <title>Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <style>

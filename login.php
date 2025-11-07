@@ -16,7 +16,7 @@ unset($_SESSION['login_error']);
   <main class="wrap">
     <section class="card" role="dialog" aria-labelledby="title">
       <header class="head">
-        <img class="logo" src="assets/img/telnext-logo.jpg" alt="Logo Telnext">
+        <img class="logo" src="assets/logo/logo.png?v=<?= time() ?>" alt="Logo Telnext">
         <h1 id="title" class="brand">TELNEXT</h1>
         <p class="sub">Sistema de Gestión</p>
       </header>
